@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://bsjgroupco.com/sitemap.xml",
+    sitemap: "https://basim017.github.io/bsjgroupco.com/sitemap.xml",
   };
 }

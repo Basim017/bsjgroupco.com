@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { subsidiaries } from "@/content/subsidiaries";
 import { agencies } from "@/content/agencies";
 
-const baseUrl = "https://bsjgroupco.com";
+const baseUrl = "https://basim017.github.io/bsjgroupco.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = ["", "/about", "/our-group", "/agencies", "/careers", "/contact", "/sitemap"];
