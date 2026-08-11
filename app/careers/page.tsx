@@ -3,6 +3,7 @@ import { Container } from "@/components/Container";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { CareersForm } from "@/components/CareersForm";
+import { assetPath } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -20,7 +21,14 @@ export default function CareersPage() {
       <section className="py-16">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <SectionHeading kicker="Working with us" title="Upload your CV" />
+            <img
+              src={assetPath("/images/pics/careers.jpg")}
+              alt="Working at BSJ Group"
+              className="aspect-[4/3] w-full border border-ink-100 object-cover"
+            />
+            <div className="mt-8">
+              <SectionHeading kicker="Working with us" title="Upload your CV" />
+            </div>
             <p className="mt-6 leading-relaxed text-ink-600">
               Tell us a little about yourself below. Submitting this form opens your email
               application with the details pre-filled — please attach your CV as a PDF, DOC or

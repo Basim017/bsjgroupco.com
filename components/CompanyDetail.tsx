@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Company } from "@/content/types";
+import { assetPath } from "@/lib/site-config";
 import { Container } from "./Container";
 import { PageHero } from "./PageHero";
 import { Wordmark } from "./Wordmark";
@@ -35,6 +36,13 @@ export function CompanyDetail({
       <section className="py-16">
         <Container className="grid gap-12 lg:grid-cols-[2fr_1fr]">
           <div className="prose-body max-w-2xl leading-relaxed text-ink-700">
+            {company.photoSrc ? (
+              <img
+                src={assetPath(company.photoSrc)}
+                alt={company.name}
+                className="mb-8 aspect-[16/10] w-full border border-ink-100 object-cover"
+              />
+            ) : null}
             {company.body.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
@@ -57,7 +65,7 @@ export function CompanyDetail({
           </div>
 
           <div className="space-y-6">
-            <Wordmark name={company.name} shortName={company.shortName} size="md" />
+            <Wordmark name={company.name} shortName={company.shortName} logoSrc={company.logoSrc} size="md" />
 
             {company.contact ? (
               <div className="border border-ink-100 bg-paper-dark p-6 text-sm">

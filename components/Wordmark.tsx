@@ -1,10 +1,14 @@
+import { assetPath } from "@/lib/site-config";
+
 export function Wordmark({
   name,
   shortName,
+  logoSrc,
   size = "md",
 }: {
   name: string;
   shortName?: string;
+  logoSrc?: string;
   size?: "sm" | "md" | "lg";
 }) {
   const display = shortName ?? name;
@@ -21,9 +25,17 @@ export function Wordmark({
     >
       <span className="pointer-events-none absolute left-2 top-2 h-2 w-2 border-l border-t border-sand-400" />
       <span className="pointer-events-none absolute bottom-2 right-2 h-2 w-2 border-b border-r border-sand-400" />
-      <span className="text-center font-display font-medium leading-snug text-ink-800">
-        {display}
-      </span>
+      {logoSrc ? (
+        <img
+          src={assetPath(logoSrc)}
+          alt={`${name} logo`}
+          className="max-h-[70%] max-w-[80%] object-contain"
+        />
+      ) : (
+        <span className="text-center font-display font-medium leading-snug text-ink-800">
+          {display}
+        </span>
+      )}
     </div>
   );
 }

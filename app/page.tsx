@@ -6,6 +6,7 @@ import { CompanyCard } from "@/components/CompanyCard";
 import { site } from "@/content/site";
 import { subsidiaries, getSubsidiary } from "@/content/subsidiaries";
 import { agencies } from "@/content/agencies";
+import { assetPath } from "@/lib/site-config";
 
 const featuredSlugs = [
   "national-detergent-company",
@@ -24,10 +25,10 @@ export default function HomePage() {
   return (
     <>
       <section className="bg-ink-900 text-paper-light">
-        <Container className="grid gap-12 py-20 sm:py-28 lg:grid-cols-[3fr_2fr] lg:items-end">
-          <div>
+        <Container className="py-20 sm:py-28">
+          <div className="max-w-2xl">
             <p className="kicker text-sand-400">Est. {site.founded} &middot; Muscat, Sultanate of Oman</p>
-            <h1 className="mt-5 max-w-2xl font-display text-4xl leading-[1.1] text-paper-light sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 font-display text-4xl leading-[1.1] text-paper-light sm:text-5xl lg:text-6xl">
               A family of Omani companies, trading and building since the 1930s.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-100">
@@ -51,24 +52,36 @@ export default function HomePage() {
             </div>
           </div>
 
-          <dl className="grid grid-cols-2 gap-6 border-t border-ink-700 pt-8 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
-            <div>
-              <dt className="text-xs uppercase tracking-widest2 text-ink-300">Founded</dt>
-              <dd className="mt-1 font-display text-3xl text-paper-light">{site.founded}</dd>
+          <div className="mt-14 grid gap-10 lg:grid-cols-[3fr_2fr] lg:items-stretch">
+            <div className="relative border border-ink-700">
+              <span className="pointer-events-none absolute -left-2 -top-2 h-4 w-4 border-l-2 border-t-2 border-sand-400" />
+              <span className="pointer-events-none absolute -bottom-2 -right-2 h-4 w-4 border-b-2 border-r-2 border-sand-400" />
+              <img
+                src={assetPath("/images/pics/hero-wide.jpg")}
+                alt="The BSJ Group head office in Muscat, Sultanate of Oman"
+                className="h-full w-full object-cover"
+              />
             </div>
-            <div>
-              <dt className="text-xs uppercase tracking-widest2 text-ink-300">Group companies</dt>
-              <dd className="mt-1 font-display text-3xl text-paper-light">{subsidiaries.length}</dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-widest2 text-ink-300">Brand agencies</dt>
-              <dd className="mt-1 font-display text-3xl text-paper-light">{agencies.length}</dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-widest2 text-ink-300">Sectors</dt>
-              <dd className="mt-1 font-display text-3xl text-paper-light">{sectors.length}</dd>
-            </div>
-          </dl>
+
+            <dl className="grid grid-cols-2 gap-6 border-t border-ink-700 pt-8 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+              <div>
+                <dt className="text-xs uppercase tracking-widest2 text-ink-300">Founded</dt>
+                <dd className="mt-1 font-display text-3xl text-paper-light">{site.founded}</dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-widest2 text-ink-300">Group companies</dt>
+                <dd className="mt-1 font-display text-3xl text-paper-light">{subsidiaries.length}</dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-widest2 text-ink-300">Brand agencies</dt>
+                <dd className="mt-1 font-display text-3xl text-paper-light">{agencies.length}</dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-widest2 text-ink-300">Sectors</dt>
+                <dd className="mt-1 font-display text-3xl text-paper-light">{sectors.length}</dd>
+              </div>
+            </dl>
+          </div>
         </Container>
         <SectionDivider tone="sand" className="opacity-70" />
       </section>

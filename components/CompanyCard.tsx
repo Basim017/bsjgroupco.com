@@ -5,7 +5,7 @@ import { Wordmark } from "./Wordmark";
 export function CompanyCard({ company, basePath }: { company: Company; basePath: string }) {
   const content = (
     <div className="group flex h-full flex-col border border-ink-100 bg-paper-light transition-colors duration-200 hover:border-sand-400">
-      <Wordmark name={company.name} shortName={company.shortName} size="sm" />
+      <Wordmark name={company.name} shortName={company.shortName} logoSrc={company.logoSrc} size="sm" />
       <div className="flex flex-1 flex-col gap-2 p-6">
         <p className="kicker">{company.sector}</p>
         <h3 className="font-display text-xl text-ink-900">{company.name}</h3>
