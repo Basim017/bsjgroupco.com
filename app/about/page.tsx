@@ -19,17 +19,59 @@ const sections = [
 ];
 
 const board = [
-  { name: "Mr. Redha Bhacker Suleman", role: "Chairman" },
-  { name: "Mr. Mohamed Abdul Hussain Bhacker Suleman", role: "Managing Director" },
+  {
+    name: "Mr. Redha Bhacker Suleman",
+    role: "Chairman",
+    photoSrc: "/images/people/redha-bhacker-suleman.jpg",
+  },
+  {
+    name: "Mr. Mohamed Abdul Hussain Bhacker Suleman",
+    role: "Managing Director",
+    photoSrc: "/images/people/mohamed-abdul-hussain.jpg",
+  },
+  {
+    name: "Mr. Sami Redha Bhacker",
+    role: "Director",
+    photoSrc: "/images/people/sami-redha-bhacker.jpg",
+  },
+  {
+    name: "Mr. Hamza Mohamed Abdul Hussain",
+    role: "Director Business Development",
+    photoSrc: "/images/people/hamza-mohamed-abdul-hussain.jpg",
+  },
 ];
 
 const managementTeam = [
-  { name: "Rao S. Krishnamurthy", photoSrc: "/images/people/rao-s-krishnamurthy.jpg" },
-  { name: "Seyed M. Taqi", photoSrc: "/images/people/seyed-m-taqi.jpg" },
-  { name: "Inaam Abboud", photoSrc: "/images/people/inaam-abboud.jpg" },
-  { name: "Bhaskar K. Shetty", photoSrc: "/images/people/bhaskar-k-shetty.jpg" },
-  { name: "Prem John", photoSrc: "/images/people/prem-john.jpg" },
-  { name: "Saif Al Saidi", photoSrc: "/images/people/saif-al-saidi.jpg" },
+  {
+    name: "Mr. Rao Srinivas Krishnamurthy",
+    role: "Advisor",
+    photoSrc: "/images/people/rao-s-krishnamurthy.jpg",
+  },
+  {
+    name: "Mr. Seyed Mohammad Taqi",
+    role: "Logistics Director",
+    photoSrc: "/images/people/seyed-m-taqi.jpg",
+  },
+  {
+    name: "Ms. Inaam Abboud",
+    role: "General Manager, Highland BSJ",
+    photoSrc: "/images/people/inaam-abboud.jpg",
+  },
+  {
+    name: "Mr. Bhaskar Karia Shetty",
+    role: "Accounts Manager",
+    photoSrc: "/images/people/bhaskar-k-shetty.jpg",
+  },
+  {
+    name: "Mr. Prem John",
+    role: "Country Manager, IMC",
+    photoSrc: "/images/people/prem-john.jpg",
+  },
+  {
+    name: "Mr. Saif Salim Said Al Saidi",
+    role: "Manager, Public Relations & Administration",
+    photoSrc: "/images/people/saif-al-saidi.jpg",
+  },
 ];
 
 export default function AboutPage() {
@@ -138,25 +180,31 @@ export default function AboutPage() {
       </section>
 
       <section id="board" className="py-16">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
-          <img
-            src={assetPath("/images/pics/about-board.jpg")}
-            alt="BSJ Group leadership"
-            className="aspect-[4/3] w-full border border-ink-100 object-cover"
-          />
-          <div>
-            <SectionHeading kicker="Governance" title="Board of Directors" />
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
-              {board.map((member) => (
-                <div key={member.name} className="border border-ink-100 bg-paper-light p-6">
-                  <p className="font-display text-lg text-ink-900">{member.name}</p>
+        <Container>
+          <SectionHeading kicker="Governance" title="Board of Directors" />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {board.map((member) => (
+              <div key={member.name} className="border border-ink-100 bg-paper-light">
+                <img
+                  src={assetPath(member.photoSrc)}
+                  alt={member.name}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <div className="p-5">
+                  <p className="font-display text-lg leading-snug text-ink-900">{member.name}</p>
                   <p className="mt-1 text-sm uppercase tracking-wide text-sand-600">{member.role}</p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
+
+      <img
+        src={assetPath("/images/pics/about-board.jpg")}
+        alt="BSJ Group boardroom"
+        className="h-48 w-full object-cover sm:h-64"
+      />
 
       <section id="management" className="bg-paper-dark py-16">
         <Container>
@@ -167,7 +215,7 @@ export default function AboutPage() {
             under the direction of the Board to keep BSJ Group&apos;s founding principles of trust,
             reliability and quality at the centre of every business decision.
           </p>
-          <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3">
             {managementTeam.map((member) => (
               <div key={member.name} className="text-center">
                 <img
@@ -175,7 +223,8 @@ export default function AboutPage() {
                   alt={member.name}
                   className="aspect-square w-full border border-ink-100 object-cover"
                 />
-                <p className="mt-3 text-sm font-medium text-ink-800">{member.name}</p>
+                <p className="mt-3 text-sm font-medium leading-snug text-ink-800">{member.name}</p>
+                <p className="mt-0.5 text-xs uppercase tracking-wide text-sand-600">{member.role}</p>
               </div>
             ))}
           </div>

@@ -6,6 +6,7 @@ import { Container } from "./Container";
 import { subsidiaries } from "@/content/subsidiaries";
 import { agencies } from "@/content/agencies";
 import { site } from "@/content/site";
+import { assetPath } from "@/lib/site-config";
 
 const groupLinks = subsidiaries.filter((c) => !c.unlinked);
 
@@ -55,12 +56,21 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 bg-ink-900 text-paper-light">
       <Container className="flex items-center justify-between py-4">
-        <Link href="/" className="flex flex-col leading-none">
-          <span className="font-display text-lg tracking-wide text-paper-light sm:text-xl">
-            {site.shortName}
+        <Link href="/" className="flex items-center gap-3">
+          <span className="flex h-11 shrink-0 items-center bg-paper-light px-2 py-1.5">
+            <img
+              src={assetPath("/images/brand/bsj-group-logo.png")}
+              alt={site.name}
+              className="h-full w-auto"
+            />
           </span>
-          <span className="mt-0.5 text-[10px] uppercase tracking-widest2 text-sand-400">
-            Est. {site.founded} &middot; Muscat, Oman
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-lg tracking-wide text-paper-light sm:text-xl">
+              {site.shortName}
+            </span>
+            <span className="mt-0.5 text-[10px] uppercase tracking-widest2 text-sand-400">
+              Est. {site.founded} &middot; Muscat, Oman
+            </span>
           </span>
         </Link>
 

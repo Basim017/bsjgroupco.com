@@ -3,6 +3,7 @@ import { Container } from "./Container";
 import { site } from "@/content/site";
 import { subsidiaries } from "@/content/subsidiaries";
 import { agencies } from "@/content/agencies";
+import { assetPath } from "@/lib/site-config";
 
 const groupLinks = subsidiaries.filter((c) => !c.unlinked);
 
@@ -11,7 +12,9 @@ export function SiteFooter() {
     <footer className="bg-ink-900 text-ink-100">
       <Container className="grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-display text-lg text-paper-light">{site.shortName}</p>
+          <span className="inline-flex h-10 items-center bg-paper-light px-2 py-1">
+            <img src={assetPath("/images/brand/bsj-group-logo.png")} alt={site.name} className="h-full w-auto" />
+          </span>
           <p className="mt-3 text-sm leading-relaxed text-ink-200">{site.tagline}</p>
         </div>
 
