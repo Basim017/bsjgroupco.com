@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink-800 font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink-900;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .kicker {
+    @apply font-body text-xs font-semibold uppercase tracking-widest2 text-sand-600;
+  }
+
+  .rule {
+    @apply h-px w-16 bg-sand-400;
+  }
+
+  .prose-body p + p {
+    @apply mt-4;
+  }
+}
